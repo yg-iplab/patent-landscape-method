@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-100 0 820 452" width="820" height="452" font-family="Hiragino Sans, 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif">
+<text x="16" y="24" font-size="15" font-weight="bold" fill="#1f2937">SMC：FI（maingroup）のシェアの変化</text>
+<rect x="120" y="34" width="10" height="10" fill="#2563eb"/><text x="134" y="43" font-size="11" fill="#6b7280">前半 2016–2020（181件）</text>
+<rect x="270" y="34" width="10" height="10" fill="#f59e0b"/><text x="284" y="43" font-size="11" fill="#6b7280">後半 2021–2025（139件）</text>
+<text x="112" y="71" font-size="12" text-anchor="end" fill="#1f2937">F15B15</text>
+<rect x="120" y="58" width="450.0" height="10" fill="#2563eb"/>
+<rect x="120" y="69" width="104.2" height="10" fill="#f59e0b"/>
+<text x="576.0" y="72" font-size="11" fill="#6b7280">24.9%→5.8%</text>
+<text x="112" y="97" font-size="12" text-anchor="end" fill="#1f2937">B25J15</text>
+<rect x="120" y="84" width="180.0" height="10" fill="#2563eb"/>
+<rect x="120" y="95" width="416.7" height="10" fill="#f59e0b"/>
+<text x="542.7" y="98" font-size="11" fill="#6b7280">9.9%→23.0%</text>
+<text x="112" y="123" font-size="12" text-anchor="end" fill="#1f2937">B70J60（2027新設）</text>
+<rect x="120" y="110" width="180.0" height="10" fill="#2563eb"/>
+<rect x="120" y="121" width="416.7" height="10" fill="#f59e0b"/>
+<text x="542.7" y="124" font-size="11" fill="#6b7280">9.9%→23.0%</text>
+<text x="112" y="149" font-size="12" text-anchor="end" fill="#1f2937">F16K31</text>
+<rect x="120" y="136" width="220.0" height="10" fill="#2563eb"/>
+<rect x="120" y="147" width="182.3" height="10" fill="#f59e0b"/>
+<text x="346.0" y="150" font-size="11" fill="#6b7280">12.2%→10.1%</text>
+<text x="112" y="175" font-size="12" text-anchor="end" fill="#1f2937">F15B11</text>
+<rect x="120" y="162" width="210.0" height="10" fill="#2563eb"/>
+<rect x="120" y="173" width="26.0" height="10" fill="#f59e0b"/>
+<text x="336.0" y="176" font-size="11" fill="#6b7280">11.6%→1.4%</text>
+<text x="112" y="201" font-size="12" text-anchor="end" fill="#1f2937">F16K27</text>
+<rect x="120" y="188" width="90.0" height="10" fill="#2563eb"/>
+<rect x="120" y="199" width="91.2" height="10" fill="#f59e0b"/>
+<text x="217.2" y="202" font-size="11" fill="#6b7280">5.0%→5.0%</text>
+<text x="112" y="227" font-size="12" text-anchor="end" fill="#1f2937">F16K3</text>
+<rect x="120" y="214" width="90.0" height="10" fill="#2563eb"/>
+<rect x="120" y="225" width="91.2" height="10" fill="#f59e0b"/>
+<text x="217.2" y="228" font-size="11" fill="#6b7280">5.0%→5.0%</text>
+<text x="112" y="253" font-size="12" text-anchor="end" fill="#1f2937">H01F7</text>
+<rect x="120" y="240" width="60.0" height="10" fill="#2563eb"/>
+<rect x="120" y="251" width="117.2" height="10" fill="#f59e0b"/>
+<text x="243.2" y="254" font-size="11" fill="#6b7280">3.3%→6.5%</text>
+<text x="112" y="279" font-size="12" text-anchor="end" fill="#1f2937">F16K11</text>
+<rect x="120" y="266" width="90.0" height="10" fill="#2563eb"/>
+<rect x="120" y="277" width="26.0" height="10" fill="#f59e0b"/>
+<text x="216.0" y="280" font-size="11" fill="#6b7280">5.0%→1.4%</text>
+<text x="112" y="305" font-size="12" text-anchor="end" fill="#1f2937">B23Q3</text>
+<rect x="120" y="292" width="70.0" height="10" fill="#2563eb"/>
+<rect x="120" y="303" width="39.1" height="10" fill="#f59e0b"/>
+<text x="196.0" y="306" font-size="11" fill="#6b7280">3.9%→2.2%</text>
+<text x="16" y="356" font-size="11" fill="#6b7280">全FI・出願単位・出願日。J-PlatPat（2026-12-10取得）</text>
+<text x="16" y="372" font-size="11" fill="#6b7280">母集団：J-PlatPat CSV（2026-12-10）416行→特許320件（出願番号1件＝1件）</text>
+<text x="16" y="388" font-size="11" fill="#6b7280">筆頭FI＝CSVのFI欄の並びの先頭と読んだ（CSVに筆頭の印は無い）</text>
+<text x="16" y="404" font-size="11" fill="#6b7280">2024〜2025年は未公開の出願が残る。比べるのは2023年出願まで</text>
+<text x="16" y="420" font-size="11" fill="#6b7280">件数が少なく、差は偶然の幅（電動or温調 3.3%→7.5%、p≈0.14）</text>
+<text x="16" y="436" font-size="11" fill="#6b7280">B70J＝IPC 2027.01 で新設のサブクラス（マニピュレータ・産業用ロボット等。B25J から移る）</text>
+</svg>

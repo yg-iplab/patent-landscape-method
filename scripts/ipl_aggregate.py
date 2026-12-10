@@ -5,7 +5,7 @@
 J-PlatPat の一覧（画面から写した results.tsv や、ログインして出力した CSV）を読み、
 名寄せ表で出願人をまとめてから、次を出す。
 
-  - 出願年ごとの件数（直近2年は「未公開分あり」と印をつける）
+  - 出願年ごとの件数（直近2年は「未公開分あり」と印をつける。--partial-years で変えられる）
   - FI（技術分類）の上位と、前半・後半のシェアの変化、新しく現れた分類
   - 名寄せ後の出願人の件数と、名寄せ表に無い表記の一覧（名寄せ表を育てる材料）
   - 共同出願人（特許庁APIのCSVのように出願人が全員入っているファイルを渡したとき）
@@ -14,7 +14,7 @@ J-PlatPat の一覧（画面から写した results.tsv や、ログインして
 使い方（例）：
   python3 ipl_aggregate.py --input ./work/{会社名}/jplatpat/results.tsv \
       --name-map ./work/{会社名}/name_map.csv --out ./work/{会社名}/charts \
-      --company "{会社名}" --as-of YYYY-MM-DD
+      --company "{会社名}" --as-of YYYY-MM-DD --note "J-PlatPat の CSV（YYYY-MM-DD 出力）" --p1-top 5
   python3 ipl_aggregate.py --input a.tsv b.csv --applicants-csv patents_XXXX.csv --out ./work/{会社名}/charts
 
 前提：
@@ -59,6 +59,23 @@ CORP_WORDS = re.compile(
 )
 # 大学・研究機関の見分け（共同出願人の種類分け。あくまで目安）
 ACADEMIC_WORDS = re.compile(r"(大学|University|研究所|研究機構|研究開発法人|高等専門学校|高専|Institute)")
+# 個人の出願人（名前は出さず「（個人）」にまとめる）。漢字の「姓 名」と、外国人の片仮名の「姓 名」
+PERSON_KANJI = re.compile(r"[\u4e00-\u9fff々]{1,3} [\u4e00-\u9fff々]{1,3}")
+PERSON_KANA = re.compile(r"[\u30a1-\u30ff]{2,} [\u30a1-\u30ff]{2,}")
+ORG_WORDS = re.compile(r"法人|大学|会社|センター|研究|機構|財団|学校|県|所|院|社")
+KANA_ORG_WORDS = re.compile(r"インク|インコーポレイテッド|カンパニー|リミテッド|コーポレーション|ホールディングス|"
+                            r"ファーマ|ヘルスケア|セラピューティクス|バイオ|ラボ|テクノロジ|ケミカル|ジャパン|"
+                            r"アーゲー|ゲーエムベーハー|エンジニアリング|システムズ|マニュファクチャリング")
+PERSON_LABEL = "（個人）"
+# 名寄せ表の「区分」で、自社側として扱うもの（承継元＝事業の承継・合併で名義が移った元の会社）
+OWN_KINDS = {"本体", "子会社", "旧社名", "承継元"}
+
+
+def is_person(name: str) -> bool:
+    n = re.sub(r"\s+", " ", unicodedata.normalize("NFKC", name or "")).strip()
+    if PERSON_KANJI.fullmatch(n) and not ORG_WORDS.search(n):
+        return True
+    return bool(PERSON_KANA.fullmatch(n)) and not KANA_ORG_WORDS.search(n)
 
 
 # ---------------------------------------------------------------- 読み込み
@@ -217,14 +234,19 @@ class NameMap:
         self.entries.sort(key=lambda e: -len(e[0]))
 
     def resolve(self, name: str) -> Tuple[str, str, bool]:
-        """(統合先, 区分, 名寄せ表に載っていたか)"""
+        """(統合先, 区分, 名寄せ表に載っていたか)
+
+        統合先が「未統合」の行は、まとめずにその会社の名前のまま返す（複数の未統合の会社を1行にしない）。
+        個人は名前を出さず「（個人）」にまとめる。"""
         n = norm_company(name)
-        for label, target, kind in self.entries:
-            if n == label:
-                return target or name, kind, True
-        for label, target, kind in self.entries:
-            if label and label in n:
-                return target or name, kind, True
+        for exact in (True, False):
+            for label, target, kind in self.entries:
+                if (n == label) if exact else (label and label in n):
+                    if not target or target == "未統合":
+                        return norm_text(name), kind, True
+                    return target, kind, True
+        if is_person(name):
+            return PERSON_LABEL, "個人", False
         return norm_text(name), "", False
 
 
@@ -278,12 +300,14 @@ def nice_step(x: float) -> int:
     return int(10 * mag)
 
 
-def svg_yearly(counts: Dict[int, int], partial_from: int, title: str, note: str) -> str:
+def svg_yearly(counts: Dict[int, int], partial_from: int, title: str, note: str,
+               extra_notes: Sequence[str] = ()) -> str:
     years = sorted(counts)
     if not years:
         return ""
-    w, h = 720, 360
-    left, right, top, bottom = 56, 16, 48, 72
+    extra = len(extra_notes)
+    w, h = 720, 360 + 16 * extra
+    left, right, top, bottom = 56, 16, 48, 72 + 16 * extra
     pw, ph = w - left - right, h - top - bottom
     raw_max = max(counts.values()) or 1
     tick = nice_step(raw_max / 4)
@@ -310,20 +334,29 @@ def svg_yearly(counts: Dict[int, int], partial_from: int, title: str, note: str)
         parts.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{bw:.1f}" height="{bh:.1f}" fill="{color}"/>')
         parts.append(f'<text x="{x + bw / 2:.1f}" y="{y - 4:.1f}" font-size="11" text-anchor="middle" fill="{INK}">{v}</text>')
         parts.append(f'<text x="{x + bw / 2:.1f}" y="{top + ph + 16:.1f}" font-size="11" text-anchor="middle" fill="{MUTED}">{yv}</text>')
-    parts.append(f'<text x="{left}" y="{h - 30}" font-size="11" fill="{MUTED}">{esc(note)}</text>')
-    parts.append(f'<rect x="{left}" y="{h - 20}" width="10" height="10" fill="{BAR_PARTIAL}"/>'
-                 f'<text x="{left + 14}" y="{h - 11}" font-size="11" fill="{MUTED}">薄い色＝未公開の出願が残る年（参考値）</text>')
+    y_note = top + ph + 42
+    for line in [note, *extra_notes]:
+        parts.append(f'<text x="{left}" y="{y_note}" font-size="11" fill="{MUTED}">{esc(line)}</text>')
+        y_note += 16
+    parts.append(f'<rect x="{left}" y="{y_note - 6}" width="10" height="10" fill="{BAR_PARTIAL}"/>'
+                 f'<text x="{left + 14}" y="{y_note + 3}" font-size="11" fill="{MUTED}">薄い色＝未公開の出願が残る年（参考値）</text>')
     parts.append("</svg>")
     return "\n".join(parts)
 
 
-def svg_fi_shift(rows: List[Tuple[str, float, float]], label_a: str, label_b: str, title: str, note: str) -> str:
+def svg_fi_shift(rows: List[Tuple[str, float, float]], label_a: str, label_b: str, title: str, note: str,
+                 extra_notes: Sequence[str] = ()) -> str:
     if not rows:
         return ""
     w = 720
-    left, right, top = 120, 130, 56  # 右に「26.3%→32.3%」の文字が入る余白
+    # 左は最長のラベル（「B70J60（題名未照合）」など）に合わせる。右は「26.3%→32.3%」の文字が入る余白
+    def text_w(t: str, size: int) -> float:
+        return sum(size if ord(ch) > 0x2E7F else size * 0.6 for ch in t)
+    left = max(120, int(max(text_w(c, 12) for c, _, _ in rows)) + 24)
+    right, top = 150, 56
+    w = max(w, left + 360 + right)
     rh = 26
-    h = top + rh * len(rows) + 56
+    h = top + rh * len(rows) + 56 + 16 * len(extra_notes)
     pw = w - left - right
     vmax = max(max(a, b) for _, a, b in rows) or 1
     parts = [
@@ -340,7 +373,10 @@ def svg_fi_shift(rows: List[Tuple[str, float, float]], label_a: str, label_b: st
         parts.append(f'<rect x="{left}" y="{y + 2}" width="{wa:.1f}" height="10" fill="{BAR}"/>')
         parts.append(f'<rect x="{left}" y="{y + 13}" width="{wb:.1f}" height="10" fill="{BAR_B}"/>')
         parts.append(f'<text x="{left + max(wa, wb) + 6:.1f}" y="{y + 16}" font-size="11" fill="{MUTED}">{a:.1f}%→{b:.1f}%</text>')
-    parts.append(f'<text x="16" y="{h - 16}" font-size="11" fill="{MUTED}">{esc(note)}</text>')
+    y_note = top + rh * len(rows) + 40
+    for line in [note, *extra_notes]:
+        parts.append(f'<text x="16" y="{y_note}" font-size="11" fill="{MUTED}">{esc(line)}</text>')
+        y_note += 16
     parts.append("</svg>")
     return "\n".join(parts)
 
@@ -359,7 +395,13 @@ def main() -> int:
     ap.add_argument("--fi-mode", choices=["first", "all"], default="first",
                     help="first＝筆頭FIだけ数える（既定・重複なし）／all＝付いているFIを全部数える")
     ap.add_argument("--split-year", type=int, help="前半・後半を分ける年（この年から後半）。既定は期間の中間")
-    ap.add_argument("--top", type=int, default=12, help="FIの上位いくつを出すか")
+    ap.add_argument("--top", type=int, default=12, help="FIの上位いくつを表に出すか")
+    ap.add_argument("--chart-top", type=int, default=10, help="FIシェアの図に出す行数（fi_share.svg）")
+    ap.add_argument("--p1-top", type=int, help="提出版 p.1 用に、上位N行だけの図 fi_share_p1.svg も出す（例：5）")
+    ap.add_argument("--partial-years", type=int, default=2,
+                    help="取得日の年から数えて、未公開の出願が残る年数（既定2＝取得日の2年前の年から印をつける）")
+    ap.add_argument("--note", action="append", default=[],
+                    help="図に足す注記（複数可）。例：--note \"母集団＝本体＋子会社3社\" --note \"途中の数：検索 1,234件→重複除去 1,200件\"")
     ap.add_argument("--as-of", default=dt.date.today().isoformat(), help="取得日（YYYY-MM-DD）。未公開分の印に使う")
     ap.add_argument("--col", action="append", default=[], help="列名の指定 例：--col 出願日=出願年月日")
     args = ap.parse_args()
@@ -374,8 +416,9 @@ def main() -> int:
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     as_of = parse_date(args.as_of) or dt.date.today()
-    # 出願から公開まで約1年半。取得日の前年以降の出願は未公開分が残る（参考値）
-    partial_from = as_of.year - 1
+    # 出願から公開まで約1年半。国際出願の国内移行（約2年半）や再公表はもっと遅れるので、
+    # 既定では取得日の2年前の年から「未公開分あり」の印をつける（参考値）
+    partial_from = as_of.year - args.partial_years
 
     records, notes = load_records([Path(p) for p in args.input], overrides)
     records, dup = dedupe(records)
@@ -388,6 +431,8 @@ def main() -> int:
     md.append(f"- 件数：**{total} 件**（出願単位。出願番号の重複 {dup} 件を除いた）")
     md.append(f"- 年の切り方：{args.date}。取得日 {as_of.isoformat()}。**{partial_from} 年以降は未公開の出願が残る参考値**")
     md.append(f"- FI：{args.fi_level}・{'筆頭FIのみ' if args.fi_mode == 'first' else '付与されたFIを全部'}で数えた")
+    for n in args.note:
+        md.append(f"- 注記：{n}")
     for n in notes:
         md.append(f"- ⚠ {n}")
     md.append("")
@@ -414,7 +459,7 @@ def main() -> int:
             for y in years:
                 w.writerow([y, yearly[y], "1" if y >= partial_from else ""])
         svg = svg_yearly(dict(yearly), partial_from, f"{args.company or '対象'}：出願年ごとの件数",
-                         f"出願単位・{args.date}で集計。J-PlatPat（{as_of.isoformat()}取得）")
+                         f"出願単位・{args.date}で集計。J-PlatPat（{as_of.isoformat()}取得）", args.note)
         (out / "yearly.svg").write_text(svg, encoding="utf-8")
 
     # --- FI
@@ -468,10 +513,15 @@ def main() -> int:
             for k in sorted(fi_all, key=lambda x: -fi_all[x]):
                 w.writerow([k, fi_all[k], f"{pct(fi_a[k], n_a):.2f}", f"{pct(fi_b[k], n_b):.2f}",
                             f"{pct(fi_b[k], n_b) - pct(fi_a[k], n_a):.2f}", first_seen.get(k, "")])
-        svg = svg_fi_shift([(k, a, b) for k, _, a, b in rows[:10]], label_a, label_b,
-                           f"{args.company or '対象'}：FI（{args.fi_level}）のシェアの変化",
-                           f"{'筆頭FI' if args.fi_mode == 'first' else '全FI'}・出願単位・{args.date}。J-PlatPat（{as_of.isoformat()}取得）")
+        fi_title = f"{args.company or '対象'}：FI（{args.fi_level}）のシェアの変化"
+        fi_note = f"{'筆頭FI' if args.fi_mode == 'first' else '全FI'}・出願単位・{args.date}。J-PlatPat（{as_of.isoformat()}取得）"
+        svg = svg_fi_shift([(k, a, b) for k, _, a, b in rows[:args.chart_top]], label_a, label_b,
+                           fi_title, fi_note, args.note)
         (out / "fi_share.svg").write_text(svg, encoding="utf-8")
+        if args.p1_top:
+            svg = svg_fi_shift([(k, a, b) for k, _, a, b in rows[:args.p1_top]], label_a, label_b,
+                               f"{fi_title}（上位{args.p1_top}）", fi_note, args.note)
+            (out / "fi_share_p1.svg").write_text(svg, encoding="utf-8")
     elif not has_fi:
         md.append("## 2. FI\n\nFIの列が無いため集計していない（J-PlatPat の CSV 出力か、一覧の FI 列つき抽出を使う）。\n")
 
@@ -483,7 +533,7 @@ def main() -> int:
             continue
         target, kind, hit = names.resolve(r.applicants[0])
         applicant_counts[target] += 1
-        if not hit:
+        if not hit and target != PERSON_LABEL:
             unmatched[norm_text(r.applicants[0])] += 1
     if applicant_counts:
         md.append("## 3. 出願人（筆頭・名寄せ後）\n")
@@ -511,7 +561,7 @@ def main() -> int:
             if not (c_no and c_ap):
                 md.append("## 4. 共同出願人\n\n⚠ 出願人CSVに出願番号・出願人の列が見つからなかった。\n")
             else:
-                own_kinds = {"本体", "子会社", "旧社名"}
+                own_kinds = OWN_KINDS
                 co = Counter()
                 co_kind = {}
                 by_period = defaultdict(Counter)
@@ -529,16 +579,21 @@ def main() -> int:
                         is_own = (hit and (kind in own_kinds or (args.company and target == args.company)))
                         if not is_own:
                             others.append(target)
+                            # 種類は名寄せ表の区分を優先し、無ければ名前の語で目安をつける
+                            if kind and kind not in own_kinds:
+                                co_kind.setdefault(target, "関連会社（未統合）" if kind == "関連会社" else kind)
                     if others:
                         n_joint += 1
                     for o in sorted(set(others)):
                         co[o] += 1
-                        co_kind[o] = "大学・研究機関" if ACADEMIC_WORDS.search(o) else "企業・その他"
+                        co_kind.setdefault(o, "大学・研究機関" if ACADEMIC_WORDS.search(o) else "企業・その他")
                         if d:
                             by_period[o][f"{d.year // 3 * 3}–{d.year // 3 * 3 + 2}"] += 1
                 md.append("## 4. 共同出願人（出願人が全員入ったデータから）\n")
                 md.append(f"- 共同出願の件数：{n_joint} / {n_base} 件（{pct(n_joint, n_base):.1f}%）")
-                md.append("- 種類は名前からの目安（大学・研究所などの語で判定）。顧客か合弁かは人が確かめる\n")
+                md.append("- 種類は名寄せ表の区分を優先し、無ければ名前からの目安（大学・研究所などの語）。"
+                          "「研究所」を名乗る株式会社は名寄せ表で区分を書く。顧客か合弁かは人が確かめる")
+                md.append(f"- 個人は名前を出さず「{PERSON_LABEL}」にまとめた。筆頭が個人の出願もある\n")
                 md.append(md_table(["相手", "種類", "件数", "3年ごと"],
                                    [(k, co_kind[k], v, " ".join(f"{p}:{c}" for p, c in sorted(by_period[k].items())))
                                     for k, v in co.most_common(20)]))
@@ -553,6 +608,7 @@ def main() -> int:
     md.append("- 件数は出願単位。件数の多さは技術の強さを示さない")
     md.append(f"- {partial_from} 年以降は未公開の出願が残る。伸び・減りの判断に使わない")
     md.append("- 名寄せ表に無い子会社は別の出願人として数えている（上の「名寄せ表に無かった表記」を確認）")
+    md.append("- 統合先が「未統合」の会社は、社ごとに別の行で数えている")
     (out / "aggregate.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     print(f"書き出し：{out / 'aggregate.md'}（{total} 件）")
     for n in notes:

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 306" width="720" height="306" font-family="Hiragino Sans, 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif">
+<text x="16" y="24" font-size="15" font-weight="bold" fill="#1f2937">SMC：FI（maingroup）のシェアの変化（上位5）</text>
+<rect x="120" y="34" width="10" height="10" fill="#2563eb"/><text x="134" y="43" font-size="11" fill="#6b7280">前半 2016–2020（181件）</text>
+<rect x="270" y="34" width="10" height="10" fill="#f59e0b"/><text x="284" y="43" font-size="11" fill="#6b7280">後半 2021–2025（139件）</text>
+<text x="112" y="71" font-size="12" text-anchor="end" fill="#1f2937">F15B15</text>
+<rect x="120" y="58" width="450.0" height="10" fill="#2563eb"/>
+<rect x="120" y="69" width="92.5" height="10" fill="#f59e0b"/>
+<text x="576.0" y="72" font-size="11" fill="#6b7280">21.0%→4.3%</text>
+<text x="112" y="97" font-size="12" text-anchor="end" fill="#1f2937">B25J15</text>
+<rect x="120" y="84" width="177.6" height="10" fill="#2563eb"/>
+<rect x="120" y="95" width="339.2" height="10" fill="#f59e0b"/>
+<text x="465.2" y="98" font-size="11" fill="#6b7280">8.3%→15.8%</text>
+<text x="112" y="123" font-size="12" text-anchor="end" fill="#1f2937">F16K31</text>
+<rect x="120" y="110" width="142.1" height="10" fill="#2563eb"/>
+<rect x="120" y="121" width="138.8" height="10" fill="#f59e0b"/>
+<text x="268.1" y="124" font-size="11" fill="#6b7280">6.6%→6.5%</text>
+<text x="112" y="149" font-size="12" text-anchor="end" fill="#1f2937">F15B11</text>
+<rect x="120" y="136" width="165.8" height="10" fill="#2563eb"/>
+<rect x="120" y="147" width="30.8" height="10" fill="#f59e0b"/>
+<text x="291.8" y="150" font-size="11" fill="#6b7280">7.7%→1.4%</text>
+<text x="112" y="175" font-size="12" text-anchor="end" fill="#1f2937">F16K3</text>
+<rect x="120" y="162" width="94.7" height="10" fill="#2563eb"/>
+<rect x="120" y="173" width="107.9" height="10" fill="#f59e0b"/>
+<text x="233.9" y="176" font-size="11" fill="#6b7280">4.4%→5.0%</text>
+<text x="16" y="226" font-size="11" fill="#6b7280">筆頭FI・出願単位・出願日。J-PlatPat（2026-12-10取得）</text>
+<text x="16" y="242" font-size="11" fill="#6b7280">母集団：J-PlatPat CSV（2026-12-10）416行→特許320件（出願番号1件＝1件）</text>
+<text x="16" y="258" font-size="11" fill="#6b7280">筆頭FI＝CSVのFI欄の並びの先頭と読んだ（CSVに筆頭の印は無い）</text>
+<text x="16" y="274" font-size="11" fill="#6b7280">2024〜2025年は未公開の出願が残る。比べるのは2023年出願まで</text>
+<text x="16" y="290" font-size="11" fill="#6b7280">件数が少なく、差は偶然の幅（電動or温調 3.3%→7.5%、p≈0.14）</text>
+</svg>

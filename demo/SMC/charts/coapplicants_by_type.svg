@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 222" width="640" height="222" font-family="Hiragino Sans, 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif">
+<text x="16" y="24" font-size="15" font-weight="bold" fill="#1f2937">SMC：共同出願人の種類（出願件数）</text>
+<text x="16" y="44" font-size="11" fill="#6b7280">共同出願 11件／320件（3.4%）。会社名は図に出さない</text>
+<text x="122" y="79" font-size="12" text-anchor="end" fill="#1f2937">企業</text>
+<rect x="130" y="64" width="450.0" height="20" fill="#2563eb"/>
+<text x="586.0" y="79" font-size="12" fill="#1f2937">11</text>
+<text x="122" y="111" font-size="12" text-anchor="end" fill="#1f2937">大学・研究機関</text>
+<rect x="130" y="96" width="0.0" height="20" fill="#2563eb"/>
+<text x="136.0" y="111" font-size="12" fill="#1f2937">0</text>
+<text x="122" y="143" font-size="12" text-anchor="end" fill="#1f2937">個人</text>
+<rect x="130" y="128" width="0.0" height="20" fill="#2563eb"/>
+<text x="136.0" y="143" font-size="12" fill="#1f2937">0</text>
+<text x="16" y="174" font-size="11" fill="#6b7280">出願単位・出願日。J-PlatPat CSV（2026-12-10）の出願人欄から。自社（SMC）以外を数えた</text>
+<text x="16" y="190" font-size="11" fill="#6b7280">大学・個人は0件。1件に複数の相手がいる場合は相手ごとに数える（今回は1件1社）</text>
+</svg>

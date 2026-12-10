@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" width="720" height="440" font-family="Hiragino Sans, 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif">
+<text x="56" y="24" font-size="15" font-weight="bold" fill="#1f2937">SMC：出願年ごとの件数</text>
+<line x1="56" y1="288.0" x2="704" y2="288.0" stroke="#e5e7eb"/>
+<text x="50" y="292.0" font-size="11" text-anchor="end" fill="#6b7280">0</text>
+<line x1="56" y1="208.0" x2="704" y2="208.0" stroke="#e5e7eb"/>
+<text x="50" y="212.0" font-size="11" text-anchor="end" fill="#6b7280">20</text>
+<line x1="56" y1="128.0" x2="704" y2="128.0" stroke="#e5e7eb"/>
+<text x="50" y="132.0" font-size="11" text-anchor="end" fill="#6b7280">40</text>
+<line x1="56" y1="48.0" x2="704" y2="48.0" stroke="#e5e7eb"/>
+<text x="50" y="52.0" font-size="11" text-anchor="end" fill="#6b7280">60</text>
+<rect x="65.7" y="140.0" width="45.4" height="148.0" fill="#2563eb"/>
+<text x="88.4" y="136.0" font-size="11" text-anchor="middle" fill="#1f2937">37</text>
+<text x="88.4" y="304.0" font-size="11" text-anchor="middle" fill="#6b7280">2016</text>
+<rect x="130.5" y="124.0" width="45.4" height="164.0" fill="#2563eb"/>
+<text x="153.2" y="120.0" font-size="11" text-anchor="middle" fill="#1f2937">41</text>
+<text x="153.2" y="304.0" font-size="11" text-anchor="middle" fill="#6b7280">2017</text>
+<rect x="195.3" y="144.0" width="45.4" height="144.0" fill="#2563eb"/>
+<text x="218.0" y="140.0" font-size="11" text-anchor="middle" fill="#1f2937">36</text>
+<text x="218.0" y="304.0" font-size="11" text-anchor="middle" fill="#6b7280">2018</text>
+<rect x="260.1" y="120.0" width="45.4" height="168.0" fill="#2563eb"/>
+<text x="282.8" y="116.0" font-size="11" text-anchor="middle" fill="#1f2937">42</text>
+<text x="282.8" y="304.0" font-size="11" text-anchor="middle" fill="#6b7280">2019</text>
+<rect x="324.9" y="188.0" width="45.4" height="100.0" fill="#2563eb"/>
+<text x="347.6" y="184.0" font-size="11" text-anchor="middle" fill="#1f2937">25</text>
+<text x="347.6" y="304.0" font-size="11" text-anchor="middle" fill="#6b7280">2020</text>
+<rect x="389.7" y="136.0" width="45.4" height="152.0" fill="#2563eb"/>
+<text x="412.4" y="132.0" font-size="11" text-anchor="middle" fill="#1f2937">38</text>
+<text x="412.4" y="304.0" font-size="11" text-anchor="middle" fill="#6b7280">2021</text>
+<rect x="454.5" y="184.0" width="45.4" height="104.0" fill="#2563eb"/>
+<text x="477.2" y="180.0" font-size="11" text-anchor="middle" fill="#1f2937">26</text>
+<text x="477.2" y="304.0" font-size="11" text-anchor="middle" fill="#6b7280">2022</text>
+<rect x="519.3" y="172.0" width="45.4" height="116.0" fill="#2563eb"/>
+<text x="542.0" y="168.0" font-size="11" text-anchor="middle" fill="#1f2937">29</text>
+<text x="542.0" y="304.0" font-size="11" text-anchor="middle" fill="#6b7280">2023</text>
+<rect x="584.1" y="184.0" width="45.4" height="104.0" fill="#93c5fd"/>
+<text x="606.8" y="180.0" font-size="11" text-anchor="middle" fill="#1f2937">26</text>
+<text x="606.8" y="304.0" font-size="11" text-anchor="middle" fill="#6b7280">2024</text>
+<rect x="648.9" y="208.0" width="45.4" height="80.0" fill="#93c5fd"/>
+<text x="671.6" y="204.0" font-size="11" text-anchor="middle" fill="#1f2937">20</text>
+<text x="671.6" y="304.0" font-size="11" text-anchor="middle" fill="#6b7280">2025</text>
+<text x="56" y="330" font-size="11" fill="#6b7280">出願単位・出願日で集計。J-PlatPat（2026-12-10取得）</text>
+<text x="56" y="346" font-size="11" fill="#6b7280">母集団：J-PlatPat CSV（2026-12-10）416行→特許320件（出願番号1件＝1件）</text>
+<text x="56" y="362" font-size="11" fill="#6b7280">筆頭FI＝CSVのFI欄の並びの先頭と読んだ（CSVに筆頭の印は無い）</text>
+<text x="56" y="378" font-size="11" fill="#6b7280">2024〜2025年は未公開の出願が残る。比べるのは2023年出願まで</text>
+<text x="56" y="394" font-size="11" fill="#6b7280">件数が少なく、差は偶然の幅（電動or温調 3.3%→7.5%、p≈0.14）</text>
+<text x="56" y="410" font-size="11" fill="#6b7280">B70J＝IPC 2027.01 で新設のサブクラス（マニピュレータ・産業用ロボット等。B25J から移る）</text>
+<rect x="56" y="420" width="10" height="10" fill="#93c5fd"/><text x="70" y="429" font-size="11" fill="#6b7280">薄い色＝未公開の出願が残る年（参考値）</text>
+</svg>

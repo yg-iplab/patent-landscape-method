@@ -226,7 +226,7 @@ def main() -> int:
 
     f = sub.add_parser("find", help="期間内の有価証券報告書を探す")
     f.add_argument("--name", default="", help="提出者名（一部でよい）")
-    f.add_argument("--sec-code", default="", help="証券コード（例 6367）")
+    f.add_argument("--sec-code", default="", help="証券コード（4桁。例 1234）")
     f.add_argument("--from", dest="date_from", required=True, help="YYYY-MM-DD")
     f.add_argument("--to", dest="date_to", required=True, help="YYYY-MM-DD")
     f.set_defaults(func=cmd_find)

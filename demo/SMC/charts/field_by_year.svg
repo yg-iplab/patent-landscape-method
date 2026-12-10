@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 530" width="760" height="530" font-family="Hiragino Sans, 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif">
+<text x="16" y="24" font-size="15" font-weight="bold" fill="#1f2937">SMC：電動・温調・半導体向けの分類を持つ出願（出願年別・件数）</text>
+<rect x="16" y="36" width="10" height="10" fill="#2563eb"/><text x="30" y="45" font-size="11" fill="#6b7280">電動</text>
+<rect x="72" y="36" width="10" height="10" fill="#f59e0b"/><text x="86" y="45" font-size="11" fill="#6b7280">温調</text>
+<rect x="128" y="36" width="10" height="10" fill="#059669"/><text x="142" y="45" font-size="11" fill="#6b7280">半導体向け</text>
+<rect x="220" y="36" width="10" height="10" fill="#9ca3af" fill-opacity="0.45" stroke="#6b7280" stroke-dasharray="2 2"/><text x="234" y="45" font-size="11" fill="#6b7280">薄い色＝未公開分あり（参考値）</text>
+<text x="16" y="66" font-size="12" font-weight="bold" fill="#1f2937">筆頭FIで数える（重複なし）</text>
+<line x1="150" y1="194.0" x2="744" y2="194.0" stroke="#e5e7eb"/><text x="144" y="198.0" font-size="11" text-anchor="end" fill="#6b7280">0</text>
+<line x1="150" y1="164.0" x2="744" y2="164.0" stroke="#e5e7eb"/><text x="144" y="168.0" font-size="11" text-anchor="end" fill="#6b7280">1</text>
+<line x1="150" y1="134.0" x2="744" y2="134.0" stroke="#e5e7eb"/><text x="144" y="138.0" font-size="11" text-anchor="end" fill="#6b7280">2</text>
+<line x1="150" y1="104.0" x2="744" y2="104.0" stroke="#e5e7eb"/><text x="144" y="108.0" font-size="11" text-anchor="end" fill="#6b7280">3</text>
+<line x1="150" y1="74.0" x2="744" y2="74.0" stroke="#e5e7eb"/><text x="144" y="78.0" font-size="11" text-anchor="end" fill="#6b7280">4</text>
+<text x="179.7" y="209" font-size="11" text-anchor="middle" fill="#6b7280">2016</text>
+<rect x="215.9" y="164.0" width="15.4" height="30.0" fill="#2563eb"/>
+<text x="223.7" y="161.0" font-size="10" text-anchor="middle" fill="#1f2937">1</text>
+<rect x="231.4" y="164.0" width="15.4" height="30.0" fill="#f59e0b"/>
+<text x="239.1" y="161.0" font-size="10" text-anchor="middle" fill="#1f2937">1</text>
+<text x="239.1" y="209" font-size="11" text-anchor="middle" fill="#6b7280">2017</text>
+<rect x="306.2" y="134.0" width="15.4" height="60.0" fill="#059669"/>
+<text x="313.9" y="131.0" font-size="10" text-anchor="middle" fill="#1f2937">2</text>
+<text x="298.5" y="209" font-size="11" text-anchor="middle" fill="#6b7280">2018</text>
+<rect x="350.2" y="134.0" width="15.4" height="60.0" fill="#f59e0b"/>
+<text x="357.9" y="131.0" font-size="10" text-anchor="middle" fill="#1f2937">2</text>
+<rect x="365.6" y="134.0" width="15.4" height="60.0" fill="#059669"/>
+<text x="373.3" y="131.0" font-size="10" text-anchor="middle" fill="#1f2937">2</text>
+<text x="357.9" y="209" font-size="11" text-anchor="middle" fill="#6b7280">2019</text>
+<rect x="409.6" y="134.0" width="15.4" height="60.0" fill="#f59e0b"/>
+<text x="417.3" y="131.0" font-size="10" text-anchor="middle" fill="#1f2937">2</text>
+<rect x="425.0" y="104.0" width="15.4" height="90.0" fill="#059669"/>
+<text x="432.7" y="101.0" font-size="10" text-anchor="middle" fill="#1f2937">3</text>
+<text x="417.3" y="209" font-size="11" text-anchor="middle" fill="#6b7280">2020</text>
+<rect x="469.0" y="134.0" width="15.4" height="60.0" fill="#f59e0b"/>
+<text x="476.7" y="131.0" font-size="10" text-anchor="middle" fill="#1f2937">2</text>
+<rect x="484.4" y="74.0" width="15.4" height="120.0" fill="#059669"/>
+<text x="492.1" y="71.0" font-size="10" text-anchor="middle" fill="#1f2937">4</text>
+<text x="476.7" y="209" font-size="11" text-anchor="middle" fill="#6b7280">2021</text>
+<rect x="528.4" y="164.0" width="15.4" height="30.0" fill="#f59e0b"/>
+<text x="536.1" y="161.0" font-size="10" text-anchor="middle" fill="#1f2937">1</text>
+<text x="536.1" y="209" font-size="11" text-anchor="middle" fill="#6b7280">2022</text>
+<rect x="572.3" y="134.0" width="15.4" height="60.0" fill="#2563eb"/>
+<text x="580.1" y="131.0" font-size="10" text-anchor="middle" fill="#1f2937">2</text>
+<rect x="587.8" y="134.0" width="15.4" height="60.0" fill="#f59e0b"/>
+<text x="595.5" y="131.0" font-size="10" text-anchor="middle" fill="#1f2937">2</text>
+<rect x="603.2" y="164.0" width="15.4" height="30.0" fill="#059669"/>
+<text x="610.9" y="161.0" font-size="10" text-anchor="middle" fill="#1f2937">1</text>
+<text x="595.5" y="209" font-size="11" text-anchor="middle" fill="#6b7280">2023</text>
+<rect x="631.7" y="164.0" width="15.4" height="30.0" fill="#2563eb" fill-opacity="0.45" stroke="#2563eb" stroke-dasharray="2 2"/>
+<text x="639.5" y="161.0" font-size="10" text-anchor="middle" fill="#1f2937">1</text>
+<rect x="662.6" y="164.0" width="15.4" height="30.0" fill="#059669" fill-opacity="0.45" stroke="#059669" stroke-dasharray="2 2"/>
+<text x="670.3" y="161.0" font-size="10" text-anchor="middle" fill="#1f2937">1</text>
+<text x="654.9" y="209" font-size="11" text-anchor="middle" fill="#6b7280">2024</text>
+<text x="654.9" y="222" font-size="9" text-anchor="middle" fill="#6b7280">未公開あり</text>
+<rect x="691.1" y="134.0" width="15.4" height="60.0" fill="#2563eb" fill-opacity="0.45" stroke="#2563eb" stroke-dasharray="2 2"/>
+<text x="698.9" y="131.0" font-size="10" text-anchor="middle" fill="#1f2937">2</text>
+<rect x="722.0" y="164.0" width="15.4" height="30.0" fill="#059669" fill-opacity="0.45" stroke="#059669" stroke-dasharray="2 2"/>
+<text x="729.7" y="161.0" font-size="10" text-anchor="middle" fill="#1f2937">1</text>
+<text x="714.3" y="209" font-size="11" text-anchor="middle" fill="#6b7280">2025</text>
+<text x="714.3" y="222" font-size="9" text-anchor="middle" fill="#6b7280">未公開あり</text>
+<text x="16" y="242" font-size="12" font-weight="bold" fill="#1f2937">全FIで数える（どこかに持てば1件）</text>
+<line x1="150" y1="370.0" x2="744" y2="370.0" stroke="#e5e7eb"/><text x="144" y="374.0" font-size="11" text-anchor="end" fill="#6b7280">0</text>
+<line x1="150" y1="340.0" x2="744" y2="340.0" stroke="#e5e7eb"/><text x="144" y="344.0" font-size="11" text-anchor="end" fill="#6b7280">1</text>
+<line x1="150" y1="310.0" x2="744" y2="310.0" stroke="#e5e7eb"/><text x="144" y="314.0" font-size="11" text-anchor="end" fill="#6b7280">2</text>
+<line x1="150" y1="280.0" x2="744" y2="280.0" stroke="#e5e7eb"/><text x="144" y="284.0" font-size="11" text-anchor="end" fill="#6b7280">3</text>
+<line x1="150" y1="250.0" x2="744" y2="250.0" stroke="#e5e7eb"/><text x="144" y="254.0" font-size="11" text-anchor="end" fill="#6b7280">4</text>
+<text x="179.7" y="385" font-size="11" text-anchor="middle" fill="#6b7280">2016</text>
+<rect x="215.9" y="340.0" width="15.4" height="30.0" fill="#2563eb"/>
+<text x="223.7" y="337.0" font-size="10" text-anchor="middle" fill="#1f2937">1</text>
+<rect x="231.4" y="340.0" width="15.4" height="30.0" fill="#f59e0b"/>
+<text x="239.1" y="337.0" font-size="10" text-anchor="middle" fill="#1f2937">1</text>
+<text x="239.1" y="385" font-size="11" text-anchor="middle" fill="#6b7280">2017</text>
+<rect x="306.2" y="280.0" width="15.4" height="90.0" fill="#059669"/>
+<text x="313.9" y="277.0" font-size="10" text-anchor="middle" fill="#1f2937">3</text>
+<text x="298.5" y="385" font-size="11" text-anchor="middle" fill="#6b7280">2018</text>
+<rect x="350.2" y="310.0" width="15.4" height="60.0" fill="#f59e0b"/>
+<text x="357.9" y="307.0" font-size="10" text-anchor="middle" fill="#1f2937">2</text>
+<rect x="365.6" y="310.0" width="15.4" height="60.0" fill="#059669"/>
+<text x="373.3" y="307.0" font-size="10" text-anchor="middle" fill="#1f2937">2</text>
+<text x="357.9" y="385" font-size="11" text-anchor="middle" fill="#6b7280">2019</text>
+<rect x="409.6" y="310.0" width="15.4" height="60.0" fill="#f59e0b"/>
+<text x="417.3" y="307.0" font-size="10" text-anchor="middle" fill="#1f2937">2</text>
+<rect x="425.0" y="250.0" width="15.4" height="120.0" fill="#059669"/>
+<text x="432.7" y="247.0" font-size="10" text-anchor="middle" fill="#1f2937">4</text>
+<text x="417.3" y="385" font-size="11" text-anchor="middle" fill="#6b7280">2020</text>
+<rect x="469.0" y="310.0" width="15.4" height="60.0" fill="#f59e0b"/>
+<text x="476.7" y="307.0" font-size="10" text-anchor="middle" fill="#1f2937">2</text>
+<rect x="484.4" y="250.0" width="15.4" height="120.0" fill="#059669"/>
+<text x="492.1" y="247.0" font-size="10" text-anchor="middle" fill="#1f2937">4</text>
+<text x="476.7" y="385" font-size="11" text-anchor="middle" fill="#6b7280">2021</text>
+<rect x="528.4" y="340.0" width="15.4" height="30.0" fill="#f59e0b"/>
+<text x="536.1" y="337.0" font-size="10" text-anchor="middle" fill="#1f2937">1</text>
+<rect x="543.8" y="340.0" width="15.4" height="30.0" fill="#059669"/>
+<text x="551.5" y="337.0" font-size="10" text-anchor="middle" fill="#1f2937">1</text>
+<text x="536.1" y="385" font-size="11" text-anchor="middle" fill="#6b7280">2022</text>
+<rect x="572.3" y="310.0" width="15.4" height="60.0" fill="#2563eb"/>
+<text x="580.1" y="307.0" font-size="10" text-anchor="middle" fill="#1f2937">2</text>
+<rect x="587.8" y="310.0" width="15.4" height="60.0" fill="#f59e0b"/>
+<text x="595.5" y="307.0" font-size="10" text-anchor="middle" fill="#1f2937">2</text>
+<rect x="603.2" y="310.0" width="15.4" height="60.0" fill="#059669"/>
+<text x="610.9" y="307.0" font-size="10" text-anchor="middle" fill="#1f2937">2</text>
+<text x="595.5" y="385" font-size="11" text-anchor="middle" fill="#6b7280">2023</text>
+<rect x="631.7" y="340.0" width="15.4" height="30.0" fill="#2563eb" fill-opacity="0.45" stroke="#2563eb" stroke-dasharray="2 2"/>
+<text x="639.5" y="337.0" font-size="10" text-anchor="middle" fill="#1f2937">1</text>
+<rect x="662.6" y="340.0" width="15.4" height="30.0" fill="#059669" fill-opacity="0.45" stroke="#059669" stroke-dasharray="2 2"/>
+<text x="670.3" y="337.0" font-size="10" text-anchor="middle" fill="#1f2937">1</text>
+<text x="654.9" y="385" font-size="11" text-anchor="middle" fill="#6b7280">2024</text>
+<text x="654.9" y="398" font-size="9" text-anchor="middle" fill="#6b7280">未公開あり</text>
+<rect x="691.1" y="310.0" width="15.4" height="60.0" fill="#2563eb" fill-opacity="0.45" stroke="#2563eb" stroke-dasharray="2 2"/>
+<text x="698.9" y="307.0" font-size="10" text-anchor="middle" fill="#1f2937">2</text>
+<rect x="722.0" y="340.0" width="15.4" height="30.0" fill="#059669" fill-opacity="0.45" stroke="#059669" stroke-dasharray="2 2"/>
+<text x="729.7" y="337.0" font-size="10" text-anchor="middle" fill="#1f2937">1</text>
+<text x="714.3" y="385" font-size="11" text-anchor="middle" fill="#6b7280">2025</text>
+<text x="714.3" y="398" font-size="9" text-anchor="middle" fill="#6b7280">未公開あり</text>
+<text x="16" y="406" font-size="11" fill="#6b7280">母集団：J-PlatPat CSV（2026-12-10）416行→特許320件（出願番号1件＝1件）</text>
+<text x="16" y="422" font-size="11" fill="#6b7280">筆頭FI＝CSVのFI欄の並びの先頭と読んだ（CSVに筆頭の印は無い）</text>
+<text x="16" y="438" font-size="11" fill="#6b7280">2024〜2025年は未公開の出願が残る。比べるのは2023年出願まで</text>
+<text x="16" y="454" font-size="11" fill="#6b7280">件数が少なく、差は偶然の幅（電動or温調 3.3%→7.5%、p≈0.14）</text>
+<text x="16" y="470" font-size="11" fill="#6b7280">数え方：電動＝H02K41・H02K7/06・F16H25/20〜24・H02P／温調＝F25B・F25D・F28D・F28F・G05D23</text>
+<text x="16" y="486" font-size="11" fill="#6b7280">半導体向け＝H01L21/67・68・H10P・F16K51/02、ゲートバルブ系（F16K3＋題名）。分類と題名からの読み</text>
+</svg>

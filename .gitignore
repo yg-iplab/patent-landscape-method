@@ -17,3 +17,7 @@ data/raw/
 
 # 手順どおりに作業するときの作業フォルダ（スクリプトの例が ./work/{会社名}/ を使う）
 work/
+
+# デモの再現で作られる中間ファイル（共同出願人の会社名を含むので載せない）
+demo/*/data/results.tsv
+demo/*/data/c_counts.json
